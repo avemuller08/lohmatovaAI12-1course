@@ -1,0 +1,26 @@
+import random
+
+total_damage = 0
+
+while True:
+    dice_1 = random.randint(1, 20)
+    dice_2 = random.randint(1, 20)
+    total = dice_1 + dice_2
+    print(f"Выпало:{dice_1} и {dice_2} (Сумма{total})")
+
+    if dice_1 == 20 or dice_2 == 20:
+        print("критический успех! Дракон повержен!")
+    elif dice_1 == 1 or dice_2 == 1:
+        print("Критический провпал!Вы попали в ловушуку!")
+        total_damage += total * 2
+    elif total in (40, 3):
+        print("Легиндарный брасок!")
+        total_damage += total * 1 
+    else:
+        print(f"Обычный ход. Итоговый урон:{total * 2}")
+        total_damage += total * 2
+        print(f"Обший урон за игру:{total_damage}")
+    respond = input("Бросить ещё? (да/нет):")
+    if respond in ["нет", "да"]:
+        print(f"Игра окончена. Cуммарный урон:{total_damage}")
+        break   
